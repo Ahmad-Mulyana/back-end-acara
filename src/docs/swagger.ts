@@ -28,6 +28,16 @@ const doc = {
         identifier: "ahmadmulyana",
         password: "123456789",
       },
+      RegisterRequest: {
+        fullName: "Joni Sujono",
+        username: "joni2026",
+        email: "joni2024@yopmail.com",
+        password: "1234512345",
+        confirmPassword: "1234512345",
+      },
+      ActivationRequest: {
+        code: "abcdef",
+      },
     },
   },
 };
