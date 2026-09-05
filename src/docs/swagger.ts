@@ -12,7 +12,7 @@ const doc = {
       description: "Local Server",
     },
     {
-      url: "https://https://back-end-acara-kappa-seven.vercel.app/api",
+      url: "https://back-end-acara-kappa-seven.vercel.app/api",
       description: "Deploy Server",
     },
   ],
