@@ -4,7 +4,8 @@ import * as Yup from "yup";
 import UserModel from "../models/user.model";
 import { encrypt } from "../utils/encryption";
 import { generateToken } from "../utils/jwt";
-import { IReqUser } from "../middlewares/auth.middleware";
+import { IReqUser } from "../utils/interface";
+import response from "../utils/response";
 
 type TRegister = {
   fullName: string;
@@ -69,16 +70,9 @@ export default {
         password,
       });
 
-      res.status(200).json({
-        message: "Succes Registration!",
-        data: result,
-      });
+      response.success(res, result, "Success registration!");
     } catch (error) {
-      const err = error as unknown as Error;
-      res.status(400).json({
-        message: err.message,
-        data: null,
-      });
+      response.error(res, error, "Failed registration!");
     }
   },
   async login(req: Request, res: Response) {
@@ -106,10 +100,7 @@ export default {
       });
 
       if (!userByIdentifier) {
-        return res.status(403).json({
-          message: "User Not Found",
-          data: null,
-        });
+        return response.unauthorized(res, "User Not Found");
       }
 
       //
@@ -117,10 +108,7 @@ export default {
         encrypt(password) === userByIdentifier.password;
 
       if (!validatePassword) {
-        return res.status(403).json({
-          message: "User Not Found",
-          data: null,
-        });
+        return response.unauthorized(res, "Invalid credentials");
       }
 
       const token = generateToken({
@@ -128,16 +116,9 @@ export default {
         role: userByIdentifier.role,
       });
 
-      res.status(200).json({
-        message: "Login Succesfully",
-        data: token,
-      });
+      response.success(res, token, "Login Success");
     } catch (error) {
-      const err = error as unknown as Error;
-      res.status(400).json({
-        message: err.message,
-        data: null,
-      });
+      response.error(res, error, "Login Failed");
     }
   },
 
@@ -152,16 +133,9 @@ export default {
       const user = req.user;
       const result = await UserModel.findById(user?.id);
 
-      res.status(200).json({
-        message: "Succes Get User Profile",
-        data: result,
-      });
+      response.success(res, result, "Success get user profile");
     } catch (error) {
-      const err = error as unknown as Error;
-      res.status(400).json({
-        message: err.message,
-        data: null,
-      });
+      response.error(res, error, "Failed get user profile");
     }
   },
   async activation(req: Request, res: Response) {
@@ -189,16 +163,9 @@ export default {
           new: true,
         },
       );
-      res.status(200).json({
-        message: "user succesfully activated",
-        data: user,
-      });
+      response.success(res, user, "User successfully activated");
     } catch (error) {
-      const err = error as unknown as Error;
-      res.status(400).json({
-        message: err.message,
-        data: null,
-      });
+      response.error(res, error, "Failed to activate user");
     }
   },
 };
